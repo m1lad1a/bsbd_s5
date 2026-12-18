@@ -18,7 +18,6 @@ BEGIN
     END LOOP;
 END $$;
 
-
 ALTER ROLE app_reader NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
 ALTER ROLE app_writer NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
 ALTER ROLE app_owner NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
@@ -515,7 +514,7 @@ CREATE TABLE app."Пользователь_сегмент" (
     segment_id integer NOT NULL,
     CONSTRAINT "PK_Пользователь_сегмент"
         PRIMARY KEY ("ID_пользователя", segment_id),
-    CONSTRAINT "FK_Пользователь_сегмент_Пользователь"
+    CONSTRAINT "FK_Пользователь_сегмент"
         FOREIGN KEY ("ID_пользователя")
         REFERENCES app."Пользователь_системы" ("ID_пользователя"),
     CONSTRAINT "FK_Пользователь_сегмент_Сегмент"
@@ -601,11 +600,9 @@ TO app_reader, app_writer, app_owner, auditor, context_function_owner;
 
 GRANT SELECT ON audit."Журнал_записей", audit."Журнал_подключений"
 TO auditor;
-GRANT SELECT ON audit.function_calls TO auditor;
 
 GRANT INSERT, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA app, ref TO dml_admin;
 REVOKE TRUNCATE ON ALL TABLES IN SCHEMA app, ref FROM dml_admin;
-
 REVOKE INSERT, DELETE, TRUNCATE ON
     app."Пользователь_системы",
     app."Роль_сегмент",
